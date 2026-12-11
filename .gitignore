@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# 前端（jtrs-terminal）
+jtrs-terminal/node_modules/
+jtrs-terminal/dist/
+jtrs-terminal/.vite/
+*.local
+
+# 后端（jtrs-terminal-server）
+jtrs-terminal-server/target/
+jtrs-terminal-server/data/
+*.log
+
+# 编辑器 / IDE
+.idea/
+.vscode/
+*.iml
