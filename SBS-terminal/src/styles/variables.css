@@ -1,0 +1,143 @@
+/* ============================================================
+   设计令牌 · 唯一颜色来源（对齐《设计规范-主题样式与组件》）
+   亮色 :root / 暗色 html.dark-theme
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  /* 底色与层次 */
+  --bg-color: #dde8f2;
+  --bg-main: var(--bg-color);
+  --bg-grid: rgba(13, 111, 150, 0.06);
+  --panel-bg: #e9f1f8;
+  --card-bg-color: #ffffff;
+  --panel-header-bg: linear-gradient(180deg, #d9e7f3 0%, #c2d8e9 100%);
+  --panel-header-text: #05161f;
+  --panel-header-line: #a9c2d6;
+
+  /* 品牌与状态色 */
+  --brand-color: #0d6f96;
+  --brand-strong: #08536f;
+  --brand-soft: rgba(13, 111, 150, 0.1);
+  --brand-glow: rgba(13, 111, 150, 0.22);
+  --status-success: #2f8f63;
+  --status-warning: #b47a17;
+  --status-danger: #c14a3d;
+  --status-info: var(--brand-color);
+
+  /* 文字 */
+  --text-main: #04080c;
+  --text-sub: #16232e;
+  --text-muted: #3a4b59;
+  --text-on-brand: #f2fbff;
+  --title-glow: 0 0 10px rgba(13, 111, 150, 0.22);
+
+  /* 描边 / 输入 / 表格 */
+  --border-color: #9fb9ce;
+  --border-soft: #d2e0ec;
+  --input-bg: #ffffff;
+  --table-header-bg: #dbe9f5;
+  --table-row-bg: #ffffff;
+  --table-stripe-bg: #f2f7fb;
+
+  /* 顶栏 */
+  --topbar-bg: linear-gradient(180deg, #0a527a 0%, #063450 100%);
+  --topbar-text: #e8f6ff;
+  --topbar-muted: #a9cde2;
+  --topbar-line: rgba(170, 220, 245, 0.28);
+  --topbar-hover: #a5e2f7;
+  --topbar-title-glow: 0 0 12px rgba(165, 226, 247, 0.4);
+
+  /* 语义浅底（Chip / 状态点 / 面板内高亮） */
+  --soft-success: rgba(47, 143, 99, 0.12);
+  --soft-warning: rgba(180, 122, 23, 0.13);
+  --soft-danger: rgba(193, 74, 61, 0.12);
+  --soft-info: rgba(13, 111, 150, 0.12);
+  --chip-blue-bg: rgba(35, 94, 122, 0.12);
+  --chip-blue-text: #235e7a;
+  --chip-amber-bg: rgba(196, 123, 18, 0.13);
+  --chip-amber-text: #8a5208;
+  --chip-green-bg: rgba(47, 143, 99, 0.12);
+  --chip-green-text: #1f6c49;
+  --chip-red-bg: rgba(193, 74, 61, 0.12);
+  --chip-red-text: #9a3a30;
+  --chip-neutral-bg: rgba(95, 112, 124, 0.12);
+  --chip-neutral-text: #3f4a52;
+
+  /* 几何与阴影 */
+  --radius: 3px;
+  --radius-sm: 2px;
+  --shadow-panel: 0 10px 24px -14px rgba(9, 42, 66, 0.32),
+    0 1px 0 rgba(255, 255, 255, 0.65) inset;
+
+  /* 字体 */
+  --font-sans: "Helvetica Neue", Helvetica, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "Consolas", "JetBrains Mono", "SFMono-Regular", "Courier New", monospace;
+
+  /* 布局 */
+  --topbar-h: 50px;
+  --statusbar-h: 30px;
+  --panel-header-h: 36px;
+  --gap: 10px;
+}
+
+.dark-theme {
+  color-scheme: dark;
+
+  --bg-color: #070f16;
+  --bg-main: var(--bg-color);
+  --bg-grid: rgba(90, 175, 215, 0.05);
+  --panel-bg: #0e1b26;
+  --card-bg-color: #0b1721;
+  --panel-header-bg: linear-gradient(180deg, #11293b 0%, #0a1d2b 100%);
+  --panel-header-text: #9befff;
+  --panel-header-line: #23415a;
+
+  --brand-color: #35a3cc;
+  --brand-strong: #4db8dd;
+  --brand-soft: rgba(53, 163, 204, 0.16);
+  --brand-glow: rgba(53, 163, 204, 0.32);
+  --status-success: #4fbd8b;
+  --status-warning: #d8a94f;
+  --status-danger: #e5766a;
+  --status-info: var(--brand-color);
+
+  --text-main: #5ee7ff;
+  --text-sub: #4cc6e6;
+  --text-muted: #3a8ba3;
+  --text-on-brand: #04121b;
+  --title-glow: 0 0 4px rgba(94, 231, 255, 0.6), 0 0 14px rgba(94, 231, 255, 0.38),
+    0 0 30px rgba(94, 231, 255, 0.18);
+
+  --border-color: #23415a;
+  --border-soft: #17303f;
+  --input-bg: #08141d;
+  --table-header-bg: #10283a;
+  --table-row-bg: transparent;
+  --table-stripe-bg: rgba(120, 190, 225, 0.05);
+
+  --topbar-bg: linear-gradient(180deg, #081722 0%, #050f17 100%);
+  --topbar-text: #c9f7ff;
+  --topbar-muted: #7db6c9;
+  --topbar-line: rgba(94, 231, 255, 0.16);
+  --topbar-hover: #7ceaff;
+  --topbar-title-glow: 0 0 6px rgba(94, 231, 255, 0.6),
+    0 0 18px rgba(94, 231, 255, 0.34);
+
+  --soft-success: rgba(79, 189, 139, 0.16);
+  --soft-warning: rgba(216, 169, 79, 0.16);
+  --soft-danger: rgba(229, 118, 106, 0.16);
+  --soft-info: rgba(53, 163, 204, 0.16);
+  --chip-blue-bg: rgba(76, 166, 200, 0.18);
+  --chip-blue-text: #8fd8ef;
+  --chip-amber-bg: rgba(216, 169, 79, 0.18);
+  --chip-amber-text: #e8c078;
+  --chip-green-bg: rgba(79, 189, 139, 0.18);
+  --chip-green-text: #8adcb4;
+  --chip-red-bg: rgba(229, 118, 106, 0.18);
+  --chip-red-text: #f0a39a;
+  --chip-neutral-bg: rgba(148, 170, 184, 0.16);
+  --chip-neutral-text: #a9c2ce;
+
+  --shadow-panel: 0 8px 22px rgba(0, 0, 0, 0.45);
+}

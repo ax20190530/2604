@@ -1,0 +1,45 @@
+server:
+  port: 3030
+
+spring:
+  application:
+    name: jtrs-terminal-server
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:jtrs_terminal}?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:123456}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate.jdbc.time_zone: Asia/Shanghai
+      hibernate.format_sql: false
+  jackson:
+    time-zone: Asia/Shanghai
+    # JDK8 迁移后响应 DTO 为不可变普通类（访问器沿用 record 风格 xxx() 而非 getX()），
+    # 放开字段可见性使 Jackson 直接按字段名输出，JSON 契约与原 record 完全一致。
+    visibility:
+      field: any
+    serialization:
+      write-dates-as-timestamps: false
+
+logging:
+  level:
+    root: info
+    com.jtrs.terminal: info
+
+# 在线接口文档：http://127.0.0.1:3030/doc.html
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    # 直接把 Swagger UI 挂在 /doc.html，浏览器打开即用
+    path: /doc.html
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+    try-it-out-enabled: true
+  default-produces-media-type: application/json
