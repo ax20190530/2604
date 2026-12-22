@@ -26,7 +26,7 @@ public class TerminalState {
 
     private LocalDateTime syncTime;
 
-    /** IDLE / INCOMING / ACTIVE */
+    /** IDLE / DIALING / INCOMING / ACTIVE */
     private String voiceState;
 
     private String number;
@@ -38,6 +38,12 @@ public class TerminalState {
     private Instant startedAt;
 
     private Long sessionRecordId;
+
+    /** 基站侧通话会话 ID（用于与基站联动挂断/接听/拒接） */
+    private Long stationCallId;
+
+    /** 最近一次呼出被基站拒绝或拨号超时的原因（再次拨号时清空） */
+    private String rejectReason;
 
     public Long getId() {
         return id;
@@ -133,5 +139,21 @@ public class TerminalState {
 
     public void setSessionRecordId(Long sessionRecordId) {
         this.sessionRecordId = sessionRecordId;
+    }
+
+    public Long getStationCallId() {
+        return stationCallId;
+    }
+
+    public void setStationCallId(Long stationCallId) {
+        this.stationCallId = stationCallId;
+    }
+
+    public String getRejectReason() {
+        return rejectReason;
+    }
+
+    public void setRejectReason(String rejectReason) {
+        this.rejectReason = rejectReason;
     }
 }

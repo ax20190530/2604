@@ -10,9 +10,11 @@ public final class VoiceView {
     private final Long startedAt;
     private final Long durationSeconds;
     private final Long sessionRecordId;
+    private final String rejectReason;
+    private final int dialTimeoutSeconds;
 
     public VoiceView(String state, String number, String peer, String direction, Long startedAt,
-            Long durationSeconds, Long sessionRecordId) {
+            Long durationSeconds, Long sessionRecordId, String rejectReason, int dialTimeoutSeconds) {
         this.state = state;
         this.number = number;
         this.peer = peer;
@@ -20,6 +22,8 @@ public final class VoiceView {
         this.startedAt = startedAt;
         this.durationSeconds = durationSeconds;
         this.sessionRecordId = sessionRecordId;
+        this.rejectReason = rejectReason;
+        this.dialTimeoutSeconds = dialTimeoutSeconds;
     }
 
     public String state() {
@@ -48,5 +52,13 @@ public final class VoiceView {
 
     public Long sessionRecordId() {
         return sessionRecordId;
+    }
+
+    public String rejectReason() {
+        return rejectReason;
+    }
+
+    public int dialTimeoutSeconds() {
+        return dialTimeoutSeconds;
     }
 }

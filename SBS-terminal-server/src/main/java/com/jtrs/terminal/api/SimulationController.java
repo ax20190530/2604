@@ -13,8 +13,8 @@ import com.jtrs.terminal.service.TerminalService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-/** 模拟控制：手动触发一次模拟来电 / 模拟收信（后台另有定时任务自动触发）。 */
-@Tag(name = "模拟控制", description = "手动触发模拟来电与模拟收信，便于演示与联调")
+/** 测试事件入口：请求基站以虚拟对端身份触发一次来电 / 短信，终端通过基站事件通道接收。 */
+@Tag(name = "测试事件控制", description = "向基站触发测试来电与短信事件，便于演示与联调")
 @RestController
 @RequestMapping("/api/simulation")
 public class SimulationController {
@@ -26,9 +26,9 @@ public class SimulationController {
     }
 
     @Operation(
-            summary = "手动触发模拟事件",
-            description = "type=call 模拟一通来电（当前存在通话时返回 409）；type=sms 模拟一条上行短信。"
-                    + "后台在注册完成后也会按固定间隔自动触发这两类事件。")
+            summary = "手动触发基站测试事件",
+            description = "type=call 请求基站以虚拟对端身份呼入终端（当前存在通话时返回 409）；"
+                    + "type=sms 请求基站下发一条测试短信。事件经基站 WebSocket 通道异步送达，稍后查询状态可见。")
     @PostMapping("/trigger")
     public AppState trigger(@RequestBody Map<String, String> payload) {
         return terminalService.triggerSimulation(payload.get("type"));

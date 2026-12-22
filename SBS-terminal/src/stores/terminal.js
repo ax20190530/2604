@@ -1,7 +1,7 @@
 import { computed, reactive } from 'vue'
 import * as api from '../api/client'
 
-export const voiceStates = { idle: '空闲', incoming: '待接来电', active: '通话中' }
+export const voiceStates = { idle: '空闲', dialing: '拨号等待', incoming: '待接来电', active: '通话中' }
 export const regStates = { idle: '未注册', pending: '注册中', ready: '已注册', failed: '注册失败' }
 export const folders = { in: '收件箱', out: '已发送', star: '收藏' }
 export const rateOptions = [16, 32, 64, 128, 256]
@@ -24,6 +24,9 @@ export const terminal = reactive({
   startedAt: 0,
   sessionId: null,
   serverOffset: 0,
+  dialTimeoutSeconds: 30,
+  callRejectReason: '',
+  lastRejectReason: '',
   audioName: '',
   audioSource: DEMO_AUDIO,
   audioArmed: false,
@@ -94,6 +97,13 @@ export const elapsed = computed(() => {
   return [Math.floor(seconds / 60), seconds % 60].map((v) => String(v).padStart(2, '0')).join(':')
 })
 
+export const dialRemaining = computed(() => {
+  if (terminal.state !== 'dialing' || !terminal.startedAt) return terminal.dialTimeoutSeconds
+  const now = terminal.nowTs + terminal.serverOffset
+  const deadline = terminal.startedAt + terminal.dialTimeoutSeconds * 1000
+  return Math.max(0, Math.ceil((deadline - now) / 1000))
+})
+
 export const linkStatus = computed(
   () => `语音 ${voiceStates[terminal.state]} · 数据 ${terminal.connectedRates.length} 路`
 )
@@ -159,7 +169,20 @@ function applyState(state) {
   terminal.direction = state.voice?.direction || ''
   terminal.startedAt = state.voice?.startedAt || 0
   terminal.sessionId = state.voice?.sessionRecordId ?? null
+  terminal.dialTimeoutSeconds = state.voice?.dialTimeoutSeconds || 30
   terminal.nowTs = Date.now()
+
+  const rejectReason = state.voice?.rejectReason || ''
+  if (rejectReason) {
+    if (rejectReason !== terminal.lastRejectReason) {
+      terminal.lastRejectReason = rejectReason
+      terminal.callRejectReason = rejectReason
+      notify(`${rejectReason.startsWith('无人接听') ? '呼叫无人接听' : '呼叫被拒绝'}：${rejectReason}`)
+    }
+  } else {
+    terminal.lastRejectReason = ''
+    if (terminal.state !== 'idle') terminal.callRejectReason = ''
+  }
 
   if (previousReg === 'pending' && terminal.registration === 'ready') notify('网络注册成功')
   if (previousReg === 'pending' && terminal.registration === 'failed') notify('注册失败，可重试')
@@ -181,6 +204,9 @@ function resetLocal() {
   terminal.startedAt = 0
   terminal.sessionId = null
   terminal.serverOffset = 0
+  terminal.dialTimeoutSeconds = 30
+  terminal.callRejectReason = ''
+  terminal.lastRejectReason = ''
   terminal.audioArmed = false
   terminal.registration = 'idle'
   terminal.failNext = false
@@ -292,6 +318,7 @@ export function pressKey(key) {
 export async function dial() {
   const number = terminal.number.trim()
   if (!number || terminal.state !== 'idle') return
+  terminal.callRejectReason = ''
   terminal.audioArmed = true
   playAudio()
   const state = await mutate(() => api.dial(number))
@@ -312,8 +339,12 @@ export async function rejectCall() {
 }
 
 export async function hangup() {
-  if (terminal.state !== 'active') return
+  if (!['active', 'dialing'].includes(terminal.state)) return
   await mutate(() => api.hangupCall())
+}
+
+export function dismissCallReject() {
+  terminal.callRejectReason = ''
 }
 
 export function pickAudioFile(file) {

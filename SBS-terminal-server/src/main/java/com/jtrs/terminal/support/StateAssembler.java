@@ -89,7 +89,9 @@ public class StateAssembler {
                 terminal.getDirection(),
                 terminal.getStartedAt() == null ? null : terminal.getStartedAt().toEpochMilli(),
                 elapsed,
-                terminal.getSessionRecordId());
+                terminal.getSessionRecordId(),
+                terminal.getRejectReason(),
+                Defaults.DIAL_TIMEOUT_SECONDS);
     }
 
     public List<Integer> rates(List<DataConnection> connections) {

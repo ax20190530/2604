@@ -62,7 +62,7 @@ Content-Type: application/json
   "operator": "operator01",
   "registration": { "status": "idle|pending|ready|failed", "syncTime": "2026-12-09 18:25:46", "terminalState": "待注册" },
   "report": { "network": "BGAN", "ip": "192.168.0.1", "position": "N31°21′ E121°35′", "strengthPercent": 57.1 },
-  "voice": { "state": "idle|incoming|active", "peer": "9002", "direction": "呼入", "startedAt": 0, "sessionRecordId": null },
+  "voice": { "state": "idle|dialing|incoming|active", "peer": "9002", "direction": "呼出", "startedAt": 1797920380853, "durationSeconds": null, "sessionRecordId": 61, "rejectReason": null, "dialTimeoutSeconds": 30 },
   "connectedRates": [64],
   "settings": { "sim": "..." },
   "sms": [],
@@ -197,9 +197,16 @@ IDLE ──POST /registration──▶ PENDING ──(约 850ms 后台扫描)─
 | POST | `/api/calls/incoming` | 模拟来电 |
 | POST | `/api/calls/answer` | 接听 |
 | POST | `/api/calls/reject` | 拒接 |
-| POST | `/api/calls/hangup` | 挂断 |
+| POST | `/api/calls/hangup` | 挂断通话；`dialing` 状态下用于取消拨号等待 |
 
 以上均返回最新 `AppState`。
+
+**拨号状态约定**
+
+- 呼出提交基站审批后进入 `dialing`（拨号等待）：`startedAt` 为本次拨号开始时间，`dialTimeoutSeconds` 默认 30 秒，期间不计通话时长。
+- 基站审批通过：进入 `active`，`startedAt` 重置为接通时间，`durationSeconds` 从 0 开始递增，前端据此通话读秒。
+- 基站拒绝：回到 `idle`，`rejectReason` 保存拒绝理由（前端直接展示）；再次拨号时清空。
+- 基站超过 `dialTimeoutSeconds` 未处理：终端自动向基站取消申请并按无人接听处理，`rejectReason = "无人接听：基站未在 30 秒内处理呼叫申请"`，记录状态「无人接听」。
 
 ---
 

@@ -25,6 +25,11 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 
+# 基站系统接入配置：终端注册/通话/短信/数据连接全部经由基站受理
+base-station:
+  url: ${BASE_STATION_URL:http://127.0.0.1:3031}
+  ws-url: ${BASE_STATION_WS_URL:ws://127.0.0.1:3031/ws/terminal-events}
+
 logging:
   level:
     root: info

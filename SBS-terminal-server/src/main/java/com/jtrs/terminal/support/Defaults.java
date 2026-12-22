@@ -45,6 +45,9 @@ public final class Defaults {
     /** 后台自动模拟收信时，收件箱最多保留的非收藏短信条数 */
     public static final int INBOX_LIMIT = 24;
 
+    /** 拨号等待超时时间（秒）：超过该时间基站仍未审批，则按无人接听自动取消呼叫 */
+    public static final int DIAL_TIMEOUT_SECONDS = 30;
+
     private Defaults() {
     }
 }
